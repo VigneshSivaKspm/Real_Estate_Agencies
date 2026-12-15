@@ -1,0 +1,126 @@
+/* Hero Editorial Entrance (< 1.2s total sequence) */
+@keyframes heroImageSettle {
+  0% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes heroSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-image-animate {
+  animation: heroImageSettle 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-eyebrow-animate {
+  opacity: 0;
+  animation: heroFadeIn 0.5s ease-out 0.1s forwards;
+}
+
+.hero-line-1 {
+  opacity: 0;
+  animation: heroSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+}
+
+.hero-line-2 {
+  opacity: 0;
+  animation: heroSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
+}
+
+.hero-desc-animate {
+  opacity: 0;
+  animation: heroSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+
+.hero-cta-animate {
+  opacity: 0;
+  animation: heroSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
+}
+
+.hero-caption-animate {
+  opacity: 0;
+  animation: heroFadeIn 0.6s ease-out 0.85s forwards;
+}
+
+/* Smooth FAQ Accordion Grid Transition */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Navigation gold underline indicator */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: var(--color-champagne-gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Subtle reduced motion safeguards */
+@media (prefers-reduced-motion: reduce) {
+  .hero-image-animate,
+  .hero-eyebrow-animate,
+  .hero-line-1,
+  .hero-line-2,
+  .hero-desc-animate,
+  .hero-cta-animate,
+  .hero-caption-animate {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .accordion-panel {
+    transition: none;
+  }
+
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "leo-properties",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "LEO Properties — Architectural Editorial Luxury Real Estate Demonstration Website",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "aos": "^2.3.4",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.14",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.14",
+    "vite": "^6.2.0"
+  }
+}
